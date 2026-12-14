@@ -1,6 +1,7 @@
 
-from question import clean_input
+from question import clean_input, print_categories, url_cons
 import question
+
 
 
 def print_banner():
@@ -18,7 +19,11 @@ def print_banner():
 
 def main():
     print_banner()
-    key = clean_input()
+    print_categories()
+    cat = int(input("Category?: "))
+    amount = int(input("amount of questions?: "))
+
+    key = clean_input(url_cons(amount, cat))
     score = 0
     for ques in key:
         ques.display()

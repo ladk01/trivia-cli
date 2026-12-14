@@ -1,6 +1,7 @@
 import json
 import html
 from random import shuffle
+from urllib.request import urlopen
 
 
 
@@ -25,9 +26,9 @@ class Question:
 
 
 
-def clean_input():
+def clean_input(url):
     questionlist = []
-    with open("test_questions.json", "r", encoding="utf-8") as file:
+    with urlopen(url) as file:
              data = json.load(file)
              for q in data["results"]:
                  incorrect_ans = []
@@ -37,3 +38,27 @@ def clean_input():
                     incorrect_ans.append(html.unescape(ia))
                  questionlist.append(Question(ans, ques, incorrect_ans))
              return questionlist
+
+def url_cons(amount, category=None):
+    if category == None:
+        url = f"https://opentdb.com/api.php?amount={amount}&type=multiple"
+    else:
+        url = f"https://opentdb.com/api.php?amount={amount}&category={category}&type=multiple"
+    return url
+
+def print_categories():
+    categories = """
+ 9  General Knowledge             21  Sports
+10  Entertainment: Books          22  Geography
+11  Entertainment: Film           23  History
+12  Entertainment: Music          24  Politics
+13  Musicals & Theatres           25  Art
+14  Entertainment: Television     26  Celebrities
+15  Entertainment: Video Games    27  Animals
+16  Entertainment: Board Games    28  Vehicles
+17  Science & Nature              29  Entertainment: Comics
+18  Science: Computers            30  Science: Gadgets
+19  Science: Mathematics          31  Japanese Anime & Manga
+20  Mythology                     32  Cartoon & Animations
+"""
+    print(categories)
