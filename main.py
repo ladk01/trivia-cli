@@ -28,7 +28,11 @@ def main():
             player = input("what is your answer?: ")
         if ques.checkans(int(player)):
             print("correct!")
+            print()
             score += 50
+        else:
+            print("incorrect")
+            print()
     print(f"FINAL SCORE: {score}")
 
 
