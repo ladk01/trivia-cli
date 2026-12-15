@@ -30,6 +30,10 @@ def clean_input(url):
     questionlist = []
     with urlopen(url) as file:
              data = json.load(file)
+             if data["response_code"] != 0:
+                 if data["response_code"] == 1:
+                     raise Exception("Not enough questions in category try smaller amount.")
+                 raise Exception("wrong response code try again!")
              for q in data["results"]:
                  incorrect_ans = []
                  ans = html.unescape(q['correct_answer'])
