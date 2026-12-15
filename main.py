@@ -20,9 +20,12 @@ def print_banner():
 def main():
     print_banner()
     print_categories()
-    cat = int(input("Category?: "))
-    amount = int(input("amount of questions?: "))
+    cat = input("Select Category using number: ")
+    while cat.isdigit() == False or int(cat) not in range(9,33):
+        print_categories()
+        cat = input("Category?: ")
 
+    amount = input("amount of questions?: ")
     key = clean_input(url_cons(amount, cat))
     score = 0
     for ques in key:
