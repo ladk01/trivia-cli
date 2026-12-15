@@ -1,13 +1,30 @@
 
-from question import clean_input, print_categories, url_cons
-import question
-from urllib.request import urlopen
 from urllib.error import URLError
+from api import url_cons, clean_input
+
+def print_categories():
+    categories = """
+ 9)  General Knowledge             21)  Sports
+10)  Entertainment: Books          22)  Geography
+11)  Entertainment: Film           23)  History
+12)  Entertainment: Music          24)  Politics
+13)  Musicals & Theatres           25)  Art
+14)  Entertainment: Television     26)  Celebrities
+15)  Entertainment: Video Games    27)  Animals
+16)  Entertainment: Board Games    28)  Vehicles
+17)  Science & Nature              29)  Entertainment: Comics
+18)  Science: Computers            30)  Science: Gadgets
+19)  Science: Mathematics          31)  Japanese Anime & Manga
+20)  Mythology                     32)  Cartoon & Animations
+                        33) SURPRISE ME
+"""
+    print(categories)
+
 
 
 def print_banner():
     banner = r"""
-===========================================================================
+=========================a==================================================
  ████████╗██████╗ ██╗██╗   ██╗██╗ █████╗      ██████╗██╗     ██╗
  ╚══██╔══╝██╔══██╗██║██║   ██║██║██╔══██╗    ██╔════╝██║     ██║
     ██║   ██████╔╝██║██║   ██║██║███████║    ██║     ██║     ██║
@@ -20,18 +37,24 @@ def print_banner():
 
 def main():
     print_banner()
-    print_categories()
-    cat = input("Select Category using number: ")
-
-    while cat.isdigit() == False or int(cat) not in range(9,34):
+    choice = input("freeplay or arcade?\n1) freeplay\n2) Arcade\nChoice: ")
+    while choice.isdigit() == False or int(choice) not in range(1,3):
+        choice = input("free play or arcade?\n1) freeplay\n2) Arcade/nChoice: ")
+    if int(choice) == 2:
+        url = url_cons(20,33)
+    else:
         print_categories()
         cat = input("Category?: ")
+        while cat.isdigit() == False or int(cat) not in range(9,34):
+            print_categories()
+            cat = input("Category?: ")
 
-    amount = input("amount of questions?: ")
-    while amount.isdigit() == False or int(amount) not in range (1,51):
         amount = input("amount of questions?: ")
+        while amount.isdigit() == False or int(amount) not in range (1,51):
+            amount = input("amount of questions?: ")
+        url = url_cons(amount, int(cat))
     try:
-        key = clean_input(url_cons(amount, int(cat)))
+      key = clean_input(url)
     except URLError:
         print("couldnt reach the trivia server, check your internet connection and try again.")
         return
@@ -42,7 +65,7 @@ def main():
 
     score = 0
     print()
-    for ques in key:
+    for ques in key :
         ques.display()
         print()
         player = input("what is your answer?: ")
@@ -60,18 +83,6 @@ def main():
             print("incorrect")
             print()
     print(f"FINAL SCORE: {score}")
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 if __name__ == "__main__":
