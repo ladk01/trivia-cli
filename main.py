@@ -23,7 +23,7 @@ def main():
     print_categories()
     cat = input("Select Category using number: ")
 
-    while cat.isdigit() == False or int(cat) not in range(9,33):
+    while cat.isdigit() == False or int(cat) not in range(9,34):
         print_categories()
         cat = input("Category?: ")
 
@@ -31,7 +31,7 @@ def main():
     while amount.isdigit() == False or int(amount) not in range (1,51):
         amount = input("amount of questions?: ")
     try:
-        key = clean_input(url_cons(amount, cat))
+        key = clean_input(url_cons(amount, int(cat)))
     except URLError:
         print("couldnt reach the trivia server, check your internet connection and try again.")
         return
