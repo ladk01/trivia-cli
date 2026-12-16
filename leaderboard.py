@@ -1,6 +1,5 @@
 
 import json
-from posix import PRIO_DARWIN_THREAD
 
 
 def write_leaderboard(score, initials):
@@ -27,6 +26,10 @@ def load_leaderboard():
 
 def print_leaderboard():
     data = load_leaderboard()
-    print("LEADERBOARD")
+    width = 19
+    print("┌" + "─" * width + "┐")
+    print(f"│{'LEADERBOARD':^{width}}│")
+    print("├" + "─" * width + "┤")
     for i, entry in enumerate(data, start=1):
-        print(f"{i}) {entry["initials"]} {entry["score"]}\n")
+        print(f"│{i:<4} {entry['initials']:<5} {entry['score']:>8}│")
+    print("└" + "─" * width + "┘")
