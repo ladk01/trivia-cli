@@ -22,7 +22,6 @@ def clean_input(url):
 
 def url_cons(amount, category=None):
     if category == 33:
-        print("RANDOM IT IS BITCH")
         url = f"https://opentdb.com/api.php?amount={amount}&type=multiple"
     else:
         url = f"https://opentdb.com/api.php?amount={amount}&category={category}&type=multiple"
