@@ -1,9 +1,8 @@
- trivcli
+ #trivcli
 
 A trivia game for the terminal, written in Python. Questions come live from the [Open Trivia Database](https://opentdb.com/).
 
 No extra packages are needed. It only uses Python's standard library.
-
 ## How to run
 
 ```
