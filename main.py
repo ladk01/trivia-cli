@@ -1,6 +1,6 @@
-
 from urllib.error import URLError
 from api import url_cons, clean_input
+from leaderboard import write_leaderboard,leaderboard_worthy, print_leaderboard
 
 def print_categories():
     categories = """
@@ -35,6 +35,33 @@ def print_banner():
 """
     print(banner)
 
+
+
+def questionloop(key):
+    score = 0
+    print()
+    for ques in key :
+        ques.display()
+        print()
+        player = input("what is your answer?: ")
+        while player not in ["1","2","3","4"]:
+            ques.display()
+            print()
+            player = input("what is your answer?: ")
+        if ques.checkans(int(player)):
+            print()
+            print("correct!")
+            print()
+            score += 50
+        else:
+            print()
+            print("incorrect")
+            print()
+    print(f"FINAL SCORE: {score}")
+    return score
+
+
+
 def main():
     print_banner()
     choice = input("freeplay or arcade?\n1) freeplay\n2) Arcade\nChoice: ")
@@ -62,27 +89,15 @@ def main():
         print(e)
         return
 
+    score = questionloop(key)
+    if int(choice) == 2 and leaderboard_worthy(score) == True:
+        initials = input("3 letter intials plz: ")
+        while initials.isalpha() == False or len(initials) != 3:
+            initials = input("3 letter intials plz: ")
+        write_leaderboard(score, initials)
+        print_leaderboard()
 
-    score = 0
-    print()
-    for ques in key :
-        ques.display()
-        print()
-        player = input("what is your answer?: ")
-        while player not in ["1","2","3","4"]:
-            ques.display()
-            print()
-            player = input("what is your answer?: ")
-        if ques.checkans(int(player)):
-            print()
-            print("correct!")
-            print()
-            score += 50
-        else:
-            print()
-            print("incorrect")
-            print()
-    print(f"FINAL SCORE: {score}")
+
 
 
 if __name__ == "__main__":
