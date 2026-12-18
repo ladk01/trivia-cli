@@ -23,7 +23,7 @@ class FinalScreen(Screen):
         yield Static()
         yield Static("FINAL SCORE")
         yield Static(f"{self.app.score}")
-        yield Static("Ctrl + q to close game")
+        yield Static("Press any key to close game")
         yield Footer()
 
 
