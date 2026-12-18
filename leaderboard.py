@@ -31,5 +31,5 @@ def print_leaderboard():
     print(f"│{'LEADERBOARD':^{width}}│")
     print("├" + "─" * width + "┤")
     for i, entry in enumerate(data, start=1):
-        print(f"│{i:<4} {entry['initials']:<5} {entry['score']:>8}│")
+        print(f"│{i:<4} {entry['initials']:<6} {entry['score']:>8}│")
     print("└" + "─" * width + "┘")

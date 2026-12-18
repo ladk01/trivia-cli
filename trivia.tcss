@@ -1,0 +1,38 @@
+#banner { dock: top; }
+
+Screen {
+    align: center top;
+    color: #ffb000;
+    background: #0d0a00;
+}
+
+
+Static {
+    width: 100%;
+    text-align: center;
+    margin-top: 1;
+    margin-bottom: 1;
+}
+
+
+OptionList {
+    width: 50;
+    align: center middle;
+    height: auto;
+    max-height: 27;
+    border: solid #ffb000;
+    background: transparent;
+    color: #ffb000;
+    margin-top: 1;
+    margin-bottom: 1;
+
+}
+
+OptionList > .option-list--option-highlighted {
+    background: #ffb000;
+    color: #0d0a00;
+}
+
+#Category_list, #Amount_list {
+    display: none;
+}
