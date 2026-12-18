@@ -76,7 +76,12 @@ class SimpleApp(App):
 
     def start_game(self, result):
         amount, category, self.mode = result
-        self.questions = clean_input(url_cons(amount, category))
+        try:
+            self.questions = clean_input(url_cons(amount, category))
+        except Exception as e:
+            self.notify(str(e))
+            self.push_screen(SelectorScreen(), callback=self.start_game)
+            return
         self.show_current_question()
 
     def save_score(self, initials):
