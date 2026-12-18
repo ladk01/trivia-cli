@@ -6,6 +6,7 @@ from api import clean_input, url_cons
 from leaderboard import write_leaderboard, leaderboard_worthy
 from leaderboard_screen import LeaderboardScreen
 from selector import SelectorScreen
+from finalscreen import FinalScreen
 
 
 
@@ -56,7 +57,7 @@ class SimpleApp(App):
         self.index += 1
         if self.index >= len(self.questions):
             if self.mode == 0:
-                self.exit(self.score)
+                self.push_screen(FinalScreen())
                 return
             if leaderboard_worthy(self.score):
                 self.push_screen(InputScreen(), callback=self.save_score)
@@ -93,4 +94,3 @@ class SimpleApp(App):
 
 if __name__ == "__main__":
     score = SimpleApp().run()
-    print(score)

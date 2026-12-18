@@ -21,6 +21,12 @@ DataTable > .datatable--header {
     color: #0d0a00;
 }
 
+ Toast {
+    width: 50;
+    background: #0d0a00;
+    color: #ffb000;
+    border: solid #ffb000;
+}
 
 Static {
     width: 100%;
@@ -50,4 +56,21 @@ OptionList > .option-list--option-highlighted {
 
 #Category_list, #Amount_list {
     display: none;
+}
+
+
+Input, Input:focus {
+    width: 30;
+    background: #0d0a00;
+    color: #ffb000;
+    border: solid #ffb000;
+}
+
+Input > .input--placeholder {
+    color: #805800;
+}
+
+Input > .input--cursor {
+    background: #ffb000;
+    color: #0d0a00;
 }

@@ -82,6 +82,7 @@ class SelectorScreen(Screen):
             amount_ls = self.query_one("#Amount_list", OptionList)
             amount_ls.display = True
             amount_ls.focus()
+
         if event.option_list.id == "Amount_list":
             self.amount = AMOUNTS[event.option_index]
             self.dismiss((self.amount, self.cat+9, self.mode))
