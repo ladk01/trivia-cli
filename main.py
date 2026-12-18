@@ -63,7 +63,9 @@ class SimpleApp(App):
 
 
     def start_game(self, result):
-        self.questions = clean_input(url_cons(*result))
+        amount, category, self.mode = result
+        self.questions = clean_input(url_cons(amount, category))
+        self.notify(str(self.mode))
         self.show_current_question()
 
 

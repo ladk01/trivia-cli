@@ -5,6 +5,9 @@ Screen {
     color: #ffb000;
     background: #0d0a00;
 }
+ #title {
+    margin-top: 1;
+}
 
 
 Static {
