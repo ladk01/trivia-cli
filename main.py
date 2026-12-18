@@ -1,7 +1,9 @@
 from textual.app import App, ComposeResult
 from textual.widgets import Header, Footer, Static, OptionList
 from textual.containers import Center
+from InputScreen import InputScreen
 from api import clean_input, url_cons
+from leaderboard import write_leaderboard, leaderboard_worthy
 from leaderboard_screen import LeaderboardScreen
 from selector import SelectorScreen
 
@@ -56,6 +58,10 @@ class SimpleApp(App):
             if self.mode == 0:
                 self.exit(self.score)
                 return
+            if leaderboard_worthy(self.score):
+                self.push_screen(InputScreen(), callback=self.save_score)
+
+                return
             self.push_screen(LeaderboardScreen())
             return
 
@@ -71,8 +77,11 @@ class SimpleApp(App):
     def start_game(self, result):
         amount, category, self.mode = result
         self.questions = clean_input(url_cons(amount, category))
-        self.notify(str(self.mode))
         self.show_current_question()
+
+    def save_score(self, initials):
+       write_leaderboard(self.score, initials)
+       self.push_screen(LeaderboardScreen())
 
 
 
