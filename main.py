@@ -2,6 +2,7 @@ from textual.app import App, ComposeResult
 from textual.widgets import Header, Footer, Static, OptionList
 from textual.containers import Center
 from api import clean_input, url_cons
+from leaderboard_screen import LeaderboardScreen
 from selector import SelectorScreen
 
 
@@ -52,14 +53,19 @@ class SimpleApp(App):
             self.score += 50
         self.index += 1
         if self.index >= len(self.questions):
-            self.exit(self.score)
+            if self.mode == 0:
+                self.exit(self.score)
+                return
+            self.push_screen(LeaderboardScreen())
             return
+
         self.show_current_question()
         self.query_one("#score", Static).update(f"Score: {self.score}")
 
 
     def on_mount(self):
         self.push_screen(SelectorScreen(), callback=self.start_game)
+
 
 
     def start_game(self, result):
